@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Zhylan 💖</title>
+
+<style>
+* {
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Segoe UI', sans-serif;
+}
+
+body {
+  background:black;
+  overflow:hidden;
+  height:100vh;
+  color:white;
+}
+
+.page {
+  position:absolute;
+  width:100%;
+  height:100%;
+  display:none;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+}
+
+.active { display:flex; }
+
+/* 🌸 PAGE 1 */
+.neon-text {
+  color:#ff4fd8;
+  font-size:34px;
+  font-weight:bold;
+  text-shadow:0 0 10px #ff4fd8,0 0 25px #ff4fd8;
+  z-index:2;
+}
+
+button {
+  margin-top:30px;
+  padding:12px 30px;
+  border:none;
+  border-radius:20px;
+  background:#ff4fd8;
+  color:black;
+  font-size:16px;
+  cursor:pointer;
+  box-shadow:0 0 15px #ff4fd8;
+  z-index:2;
+}
+
+.flower-fall, .heart {
+  position:absolute;
+  color:#ff4fd8;
+  font-size:24px;
+  animation: float 7s linear infinite;
+  text-shadow:0 0 10px #ff4fd8;
+}
+
+@keyframes float {
+  from { transform:translateY(110vh); opacity:1; }
+  to { transform:translateY(-120px); opacity:0; }
+}
+
+/* 🌹 PAGE 2 */
+.garden {
+  position:relative;
+  width:100%;
+  height:60%;
+  display:flex;
+  justify-content:center;
+  align-items:flex-end;
+  gap:80px;
+}
+
+.rose {
+  width:60px;
+  height:120px;
+  position:relative;
+  cursor:pointer;
+}
+
+.stem {
+  width:6px;
+  height:80px;
+  background:green;
+  margin:0 auto;
+}
+
+.petals {
+  width:60px;
+  height:60px;
+  background:#ff4fd8;
+  border-radius:50%;
+  position:absolute;
+  top:-30px;
+  left:0;
+  transform:scale(0.2);
+  transition:transform 0.6s ease;
+  box-shadow:0 0 15px #ff4fd8;
+}
+
+.rose.open .petals {
+  transform:scale(1);
+}
+
+.grass {
+  position:absolute;
+  bottom:0;
+  width:100%;
+  height:40px;
+  background:linear-gradient(to top,#0f0,#020);
+}
+
+.text2 {
+  margin-top:20px;
+  color:#ff4fd8;
+  font-size:22px;
+  text-shadow:0 0 10px #ff4fd8,0 0 20px #ff4fd8;
+  text-align:center;
+  z-index:2;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 MUSIC -->
+<audio id="music" loop>
+  <!-- Upload sendiri file mp3 "cant-help-falling-in-love.mp3" ke folder yang sama -->
+  <source src="cant-help-falling-in-love.mp3" type="audio/mpeg">
+</audio>
+
+<!-- PAGE 1 -->
+<div id="page1" class="page active">
+  <div class="neon-text">I love you sayangg Zhylan 💗</div>
+  <button onclick="goNext()">Next 💕</button>
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2" class="page">
+  <div class="garden">
+    <div class="rose" onclick="this.classList.toggle('open')">
+      <div class="petals"></div>
+      <div class="stem"></div>
+    </div>
+
+    <div class="rose" onclick="this.classList.toggle('open')">
+      <div class="petals"></div>
+      <div class="stem"></div>
+    </div>
+  </div>
+
+  <div class="grass"></div>
+
+  <div class="text2">
+    Selamat menjalani hari-hariinyaa yaa sayanggg 💞
+  </div>
+</div>
+
+<script>
+const page1 = document.getElementById("page1");
+const page2 = document.getElementById("page2");
+const music = document.getElementById("music");
+
+function goNext(){
+  page1.classList.remove("active");
+  page2.classList.add("active");
+  music.play();
+}
+
+/* 🌸 FLOWERS PAGE 1 */
+function createFlower(){
+  const f = document.createElement("div");
+  f.className = "flower-fall";
+  f.innerText = "🌸";
+  f.style.left = Math.random()*window.innerWidth + "px";
+  page1.appendChild(f);
+  setTimeout(()=>f.remove(),7000);
+}
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>For Zhylan 💗</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+  background:black;
+  overflow:hidden;
+  height:100vh;
+  color:white;
+}
+
+.page{
+  position:absolute;
+  width:100%;
+  height:100%;
+  display:none;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+}
+
+.active{
+  display:flex;
+}
+
+/* PAGE 1 */
+.title{
+  color:#ff4fd8;
+  font-size:28px;
+  text-align:center;
+  text-shadow:0 0 10px #ff4fd8,0 0 20px #ff4fd8;
+  margin-bottom:30px;
+}
+
+button{
+  padding:12px 30px;
+  border:none;
+  border-radius:20px;
+  background:#ff4fd8;
+  color:black;
+  font-size:16px;
+  cursor:pointer;
+  box-shadow:0 0 15px #ff4fd8;
+}
+
+/* FLOWERS & LOVE */
+.floating{
+  position:absolute;
+  animation:float 8s linear infinite;
+  opacity:0.9;
+}
+
+@keyframes float{
+  from{transform:translateY(110vh);}
+  to{transform:translateY(-120px);}
+}
+
+/* PAGE 2 FLOWER */
+.garden{
+  position:relative;
+  width:300px;
+  height:300px;
+}
+
+.stem{
+  width:6px;
+  height:120px;
+  background:green;
+  position:absolute;
+  bottom:0;
+  left:50%;
+  transform:translateX(-50%);
+}
+
+.petals{
+  position:absolute;
+  width:80px;
+  height:80px;
+  top:-40px;
+  left:-37px;
+  transform:scale(0);
+  transition:1s ease;
+}
+
+.petal{
+  width:40px;
+  height:40px;
+  background:#ff4fd8;
+  border-radius:50%;
+  position:absolute;
+  box-shadow:0 0 10px #ff4fd8;
+}
+
+.petal:nth-child(1){top:0;left:20px;}
+.petal:nth-child(2){top:20px;left:0;}
+.petal:nth-child(3){top:20px;left:40px;}
+.petal:nth-child(4){top:40px;left:20px;}
+
+.flower.open .petals{
+  transform:scale(1);
+}
+
+.grass{
+  position:absolute;
+  bottom:-20px;
+  width:100%;
+  height:40px;
+  background:linear-gradient(green, darkgreen);
+  border-radius:20px;
+}
+
+.message{
+  margin-top:30px;
+  color:#ff4fd8;
+  text-align:center;
+  font-size:18px;
+  text-shadow:0 0 10px #ff4fd8;
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div id="page1" class="page active">
+  <div class="title">I love you sayangg Zhylan 💗</div>
+  <button onclick="nextPage()">Next 💕</button>
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2" class="page">
+  <div class="garden">
+    <div class="flower" onclick="bloom(this)">
+      <div class="stem"></div>
+      <div class="petals">
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+      </div>
+    </div>
+
+    <div class="flower" style="left:150px" onclick="bloom(this)">
+      <div class="stem"></div>
+      <div class="petals">
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+        <div class="petal"></div>
+      </div>
+    </div>
+
+    <div class="grass"></div>
+  </div>
+
+  <div class="message">
+    Selamat menjalani hari hariinyaa yaa sayanggg 💖
+  </div>
+</div>
+
+<!-- MUSIC (YOUTUBE EMBED) -->
+<iframe id="music"
+  width="0" height="0"
+  src=""
+  allow="autoplay">
+</iframe>
+
+<script>
+const page1 = document.getElementById("page1");
+const page2 = document.getElementById("page2");
+const music = document.getElementById("music");
+
+function nextPage(){
+  page1.classList.remove("active");
+  page2.classList.add("active");
+
+  // play music (YouTube)
+  music.src = "https://www.youtube.com/embed/vGJTaP6anOU?autoplay=1&loop=1&playlist=vGJTaP6anOU";
+}
+
+function bloom(el){
+  el.classList.toggle("open");
+}
+
+// floating flowers page 1
+setInterval(()=>{
+  let f=document.createElement("div");
+  f.className="floating";
+  f.innerHTML="🌸";
+  f.style.left=Math.random()*window.innerWidth+"px";
+  f.style.fontSize="24px";
+  page1.appendChild(f);
+  setTimeout(()=>f.remove(),8000);
+},400);
+
+// floating love page 2
+setInterval(()=>{
+  let h=document.createElement("div");
+  h.className="floating";
+  h.innerHTML="💖";
+  h.style.left=Math.random()*window.innerWidth+"px";
+  h.style.fontSize="20px";
+  page2.appendChild(h);
+  setTimeout(()=>h.remove(),8000);
+},500);
+</script>
+
+</body>
+</html>
+
